@@ -18,16 +18,20 @@
  *   temp.min/max      °C, approximate surface extremes; null where there is no surface
  */
 
+import { t, locale, plural, formatDate, formatNumber } from './i18n.js';
+
+export { formatNumber };
+
 export const DATA_SOURCES = {
   physical: {
-    label: 'NASA NSSDC Planetary Fact Sheet',
+    label: t('NASA NSSDC Planetary Fact Sheet'),
     url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/',
-    date: '13 November 2026',
+    date: formatDate('2026-11-13T12:00'),
   },
   moons: {
-    label: 'JPL Planetary Satellite Discovery Circumstances',
+    label: t('JPL Planetary Satellite Discovery Circumstances'),
     url: 'https://ssd.jpl.nasa.gov/sats/discovery.html',
-    date: '17 December 2026',
+    date: formatDate('2026-12-17T12:00'),
   },
   orbits: {
     label: 'JPL Approximate Positions of the Planets',
@@ -36,12 +40,12 @@ export const DATA_SOURCES = {
 };
 
 export const CATEGORIES = {
-  terrestrial: { label: 'Terrestrial planet', plural: 'Terrestrial planets' },
-  'gas-giant': { label: 'Gas giant', plural: 'Gas giants' },
-  'ice-giant': { label: 'Ice giant', plural: 'Ice giants' },
+  terrestrial: { label: t('Terrestrial planet'), plural: t('Terrestrial planets') },
+  'gas-giant': { label: t('Gas giant'), plural: t('Gas giants') },
+  'ice-giant': { label: t('Ice giant'), plural: t('Ice giants') },
 };
 
-/** Ordered from the Sun outward. */
+/** Ordered from the Sun outward. The English text here is replaced by js/locales/ in other languages. */
 export const PLANETS = [
   {
     id: 'mercury',
@@ -340,6 +344,21 @@ export const PLANETS = [
   },
 ];
 
+/* Swap in the translated texts. Numbers, sizes and years always come from the list above. */
+for (const p of PLANETS) {
+  const text = locale?.planets[p.id];
+  if (text) {
+    const { moons, atmosphere, discoveries, ...simple } = text;
+    Object.assign(p, simple);
+    p.majorMoons = p.majorMoons.map(([, km], i) => [moons[i][0], km, moons[i][1]]);
+    p.discoveries = p.discoveries.map(([year], i) => [year, discoveries[i]]);
+    p.atmosphere.text = atmosphere;
+  }
+  p.atmosphere.pressure = t(p.atmosphere.pressure);
+  p.atmosphere.gases = p.atmosphere.gases.map(([gas, share]) => [t(gas), share]);
+  if (p.temp.note) p.temp.note = t(p.temp.note);
+}
+
 /* ------------------------------------------------------------------ */
 /* Lookups                                                             */
 /* ------------------------------------------------------------------ */
@@ -371,20 +390,25 @@ export const categoryLabel = (planet) => CATEGORIES[planet.category].label;
 /* Formatting: shared so units read the same on every page             */
 /* ------------------------------------------------------------------ */
 
-export const formatNumber = (value, maxDigits = 1) =>
-  new Intl.NumberFormat('en-US', { maximumFractionDigits: maxDigits }).format(value).replace('-', '−');
+export const formatKm = (km) => t('{n} km', { n: formatNumber(km) });
 
 export const formatDistance = (millionKm) =>
-  millionKm >= 1000 ? `${formatNumber(millionKm / 1000, 2)} billion km` : `${formatNumber(millionKm)} million km`;
+  millionKm >= 1000
+    ? t('{n} billion km', { n: formatNumber(millionKm / 1000, 2) })
+    : t('{n} million km', { n: formatNumber(millionKm) });
 
-export function formatPeriod(days) {
-  return days < 1000 ? `${formatNumber(days)} days` : `${formatNumber(days / 365.25)} years`;
+/** A number with its unit in the right plural form, e.g. 88 days. */
+function count(value, word) {
+  const rounded = Math.round(value * 10) / 10;
+  return `${formatNumber(rounded)} ${plural(rounded, word)}`;
 }
+
+export const formatPeriod = (days) => (days < 1000 ? count(days, 'day') : count(days / 365.25, 'year'));
 
 export function formatRotation(hours) {
   const h = Math.abs(hours);
-  const text = h < 48 ? `${formatNumber(h)} hours` : `${formatNumber(h / 24)} days`;
-  return hours < 0 ? `${text}, retrograde` : text;
+  const text = h < 48 ? count(h, 'hour') : count(h / 24, 'day');
+  return hours < 0 ? t('{n}, retrograde', { n: text }) : text;
 }
 
 export const formatTemp = (celsius) => `${formatNumber(celsius, 0)} °C`;
@@ -394,12 +418,12 @@ export const formatTemp = (celsius) => `${formatNumber(celsius, 0)} °C`;
  * `value` is numeric and always in `unit`, so two planets never appear in different units.
  */
 export const METRICS = [
-  { id: 'diameter', label: 'Diameter', unit: 'km', note: 'Equatorial', value: (p) => p.diameterKm, digits: 0 },
-  { id: 'mass', label: 'Mass', unit: '× 10²⁴ kg', note: 'Earth is 5.97', value: (p) => p.mass, digits: 3 },
-  { id: 'gravity', label: 'Gravity', unit: 'm/s²', note: 'At the surface or 1-bar level', value: (p) => p.gravity, digits: 1 },
-  { id: 'distance', label: 'Distance from the Sun', unit: 'million km', note: 'Average', value: (p) => p.distance, digits: 1 },
-  { id: 'orbit', label: 'Orbital period', unit: 'Earth days', note: 'One trip around the Sun', value: (p) => p.orbitalPeriod, digits: 1 },
-  { id: 'rotation', label: 'Rotation period', unit: 'hours', note: 'One spin relative to the stars', value: (p) => Math.abs(p.rotationHours), digits: 1, suffix: (p) => (p.rotationHours < 0 ? 'retrograde' : '') },
-  { id: 'temperature', label: 'Average temperature', unit: '°C', note: 'At the surface or 1-bar level', value: (p) => p.temp.mean, digits: 0 },
-  { id: 'moons', label: 'Known moons', unit: '', note: `As of ${DATA_SOURCES.moons.date}`, value: (p) => p.moons, digits: 0 },
+  { id: 'diameter', label: t('Diameter'), unit: t('km'), note: t('Equatorial'), value: (p) => p.diameterKm, digits: 0 },
+  { id: 'mass', label: t('Mass'), unit: t('× 10²⁴ kg'), note: t('Earth is 5.97'), value: (p) => p.mass, digits: 3 },
+  { id: 'gravity', label: t('Gravity'), unit: t('m/s²'), note: t('At the surface or 1-bar level'), value: (p) => p.gravity, digits: 1 },
+  { id: 'distance', label: t('Distance from the Sun'), unit: t('million km'), note: t('Average'), value: (p) => p.distance, digits: 1 },
+  { id: 'orbit', label: t('Orbital period'), unit: t('Earth days'), note: t('One trip around the Sun'), value: (p) => p.orbitalPeriod, digits: 1 },
+  { id: 'rotation', label: t('Rotation period'), unit: t('hours'), note: t('One spin relative to the stars'), value: (p) => Math.abs(p.rotationHours), digits: 1, suffix: (p) => (p.rotationHours < 0 ? t('retrograde') : '') },
+  { id: 'temperature', label: t('Average temperature'), unit: '°C', note: t('At the surface or 1-bar level'), value: (p) => p.temp.mean, digits: 0 },
+  { id: 'moons', label: t('Known moons'), unit: '', note: t('As of {date}', { date: DATA_SOURCES.moons.date }), value: (p) => p.moons, digits: 0 },
 ];

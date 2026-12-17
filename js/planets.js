@@ -2,7 +2,8 @@
  * planets.js: the planet directory, with category filters and instant search.
  */
 
-import { PLANETS, CATEGORIES, categoryLabel, planetUrl, planetImage, formatNumber } from './planet-data.js';
+import { PLANETS, CATEGORIES, categoryLabel, planetUrl, planetImage, formatKm } from './planet-data.js';
+import { t } from './i18n.js';
 import { icon, normalise, setupChips } from './ui.js';
 
 const grid = document.querySelector('#planet-grid');
@@ -17,14 +18,14 @@ grid.innerHTML = PLANETS.map((p) => `
       <h2>${p.name}</h2>
       <p class="planet-card-type">${categoryLabel(p)}</p>
       <p>${p.tagline}</p>
-      <p class="planet-card-size"><span>Diameter</span> ${formatNumber(p.diameterKm)} km</p>
-      <a class="btn btn-ghost" href="${planetUrl(p.id)}" aria-label="Explore planet ${p.name}">EXPLORE PLANET ${icon('arrow-right', 'icon-go')}</a>
+      <p class="planet-card-size"><span>${t('Diameter')}</span> ${formatKm(p.diameterKm)}</p>
+      <a class="btn btn-ghost" href="${planetUrl(p.id)}" aria-label="${t('Explore planet {name}', { name: p.name })}">${t('EXPLORE PLANET')} ${icon('arrow-right', 'icon-go')}</a>
     </div>
   </article>`).join('');
 
 const cards = [...grid.children].map((element, i) => {
   const p = PLANETS[i];
-  return { element, category: p.category, text: normalise([p.name, categoryLabel(p), p.subtitle, p.tagline, p.short].join(' ')) };
+  return { element, category: p.category, text: normalise([p.id, p.name, categoryLabel(p), p.subtitle, p.tagline, p.short].join(' ')) };
 });
 
 let category = 'all';
@@ -37,7 +38,7 @@ function applyFilters() {
     card.element.hidden = !match;
     if (match) shown += 1;
   }
-  count.textContent = `Showing ${shown} of ${PLANETS.length} planets`;
+  count.textContent = t('Showing {n} of {total} planets', { n: shown, total: PLANETS.length });
   empty.hidden = shown > 0;
   grid.hidden = shown === 0;
 }

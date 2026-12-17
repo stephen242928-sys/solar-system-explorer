@@ -7,14 +7,16 @@
  * source    where the claim can be checked
  */
 
+import { t, locale } from './i18n.js';
+
 export const FACT_CATEGORIES = {
-  sun: 'The Sun',
-  planets: 'Planets',
-  moons: 'Moons',
-  asteroids: 'Asteroids',
-  comets: 'Comets',
-  exploration: 'Space exploration',
-  universe: 'The universe',
+  sun: t('The Sun'),
+  planets: t('Planets'),
+  moons: t('Moons'),
+  asteroids: t('Asteroids'),
+  comets: t('Comets'),
+  exploration: t('Space exploration'),
+  universe: t('The universe'),
 };
 
 const S = {
@@ -50,9 +52,10 @@ const S = {
   solarSystem: ['NASA: Solar System facts', 'https://science.nasa.gov/solar-system/solar-system-facts/'],
 };
 
-const fact = (id, category, icon, title, text, source, planets = []) => ({
-  id, category, icon, title, text, planets, source: { label: source[0], url: source[1] },
-});
+const fact = (id, category, icon, title, text, source, planets = []) => {
+  const [localTitle, localText] = locale?.facts[id] ?? [title, text];
+  return { id, category, icon, title: localTitle, text: localText, planets, source: { label: source[0], url: source[1] } };
+};
 
 export const FACTS = [
   fact('sun-mass', 'sun', 'scale', 'The Sun holds 99.8% of the mass', 'Everything else in the Solar System, including all the planets, moons, asteroids and comets, shares the remaining 0.2 percent.', S.sun),

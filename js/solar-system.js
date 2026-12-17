@@ -7,8 +7,9 @@
 
 import {
   PLANETS, getPlanet, categoryLabel, planetUrl, planetImage,
-  formatNumber, formatDistance, formatPeriod, formatRotation, formatTemp,
+  formatNumber, formatKm, formatDistance, formatPeriod, formatRotation, formatTemp,
 } from './planet-data.js';
+import { t, plural, formatDate } from './i18n.js';
 import { icon, prefersReducedMotion } from './ui.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -28,7 +29,7 @@ let playing = !prefersReducedMotion();
 /* Planet list and panel ------------------------------------------------------ */
 
 picker.innerHTML = `
-  <button type="button" data-planet="" aria-pressed="true"><span class="picker-sun" aria-hidden="true"></span>Overview</button>
+  <button type="button" data-planet="" aria-pressed="true"><span class="picker-sun" aria-hidden="true"></span>${t('Overview')}</button>
   ${PLANETS.map((p) => `
     <button type="button" data-planet="${p.id}" aria-pressed="false">
       <img src="${planetImage(p.id)}" alt="" width="28" height="28">${p.name}
@@ -36,7 +37,7 @@ picker.innerHTML = `
 
 function showPanel(planet) {
   const rows = [
-    ['Diameter', `${formatNumber(planet.diameterKm)} km`],
+    ['Diameter', formatKm(planet.diameterKm)],
     ['Average distance from Sun', formatDistance(planet.distance)],
     ['Orbital period', formatPeriod(planet.orbitalPeriod)],
     ['Rotation period', formatRotation(planet.rotationHours)],
@@ -44,12 +45,12 @@ function showPanel(planet) {
     ['Known moons', formatNumber(planet.moons)],
   ];
   panel.innerHTML = `
-    <button class="icon-btn panel-close" type="button" aria-label="Close panel and return to overview">${icon('x')}</button>
+    <button class="icon-btn panel-close" type="button" aria-label="${t('Close panel and return to overview')}">${icon('x')}</button>
     <h2>${planet.name}</h2>
     <p class="panel-type">${categoryLabel(planet)}</p>
     <p class="panel-text">${planet.short}</p>
-    <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    <a class="btn btn-primary" href="${planetUrl(planet.id)}">VIEW PLANET DETAILS ${icon('arrow-right', 'icon-go')}</a>`;
+    <dl>${rows.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <a class="btn btn-primary" href="${planetUrl(planet.id)}">${t('VIEW PLANET DETAILS')} ${icon('arrow-right', 'icon-go')}</a>`;
   panel.hidden = false;
   panel.scrollTop = 0;
   panel.querySelector('.panel-close').addEventListener('click', () => {
@@ -106,7 +107,8 @@ const sliderToDays = (value) => 10 ** (value / 25 - 1);
 
 function applySpeed() {
   const days = sliderToDays(Number(speed.value));
-  const text = `${formatNumber(days, days < 10 ? 1 : 0)} ${days.toFixed(1) === '1.0' ? 'day' : 'days'} per second`;
+  const digits = days < 10 ? 1 : 0;
+  const text = t('{n} {days} per second', { n: formatNumber(days, digits), days: plural(Number(days.toFixed(digits)), 'day') });
   speedOutput.textContent = text;
   speed.setAttribute('aria-valuetext', text);
   if (scene) scene.daysPerSecond = days;
@@ -116,13 +118,12 @@ function setPlaying(value) {
   playing = value;
   if (scene) scene.playing = value;
   playButton.innerHTML = icon(value ? 'pause' : 'play');
-  playButton.setAttribute('aria-label', value ? 'Pause the animation' : 'Play the animation');
+  playButton.setAttribute('aria-label', t(value ? 'Pause the animation' : 'Play the animation'));
 }
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 let shownDate = '';
 function showDate(time) {
-  const text = dateFormat.format(time);
+  const text = formatDate(time, true);
   if (text === shownDate) return;
   shownDate = text;
   dateOutput.textContent = text;
@@ -152,7 +153,7 @@ fullscreenButton.addEventListener('click', async () => {
 document.addEventListener('fullscreenchange', () => {
   const on = Boolean(document.fullscreenElement);
   fullscreenButton.innerHTML = icon(on ? 'minimize' : 'maximize');
-  fullscreenButton.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Enter fullscreen');
+  fullscreenButton.setAttribute('aria-label', t(on ? 'Exit fullscreen' : 'Enter fullscreen'));
 });
 
 /* Keyboard ------------------------------------------------------------------------- */

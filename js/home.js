@@ -4,6 +4,7 @@
 
 import { PLANETS, getPlanet, planetUrl, planetImage, imageExtentKm, categoryLabel, formatNumber } from './planet-data.js';
 import { FACTS } from './facts-data.js';
+import { t } from './i18n.js';
 import { factCard, icon } from './ui.js';
 
 /* True-scale line-up. One CSS unit (--u) is 1,000 km. */
@@ -33,8 +34,8 @@ document.querySelector('#featured').innerHTML = FEATURED.map(([id, line]) => {
       <img src="${planetImage(id)}" alt="${p.name}" width="900" height="900" loading="lazy">
       <span class="feature-text">
         <span class="feature-name">${p.name}</span>
-        <span>${line}</span>
-        <span class="feature-meta">${categoryLabel(p)}, ${formatNumber(p.diameterKm)} km wide ${icon('arrow-right')}</span>
+        <span>${t(line)}</span>
+        <span class="feature-meta">${t('{category}, {n} km wide', { category: categoryLabel(p), n: formatNumber(p.diameterKm) })} ${icon('arrow-right')}</span>
       </span>
     </a>`;
 }).join('');

@@ -2,6 +2,8 @@
  * navigation.js: header state and the mobile menu.
  */
 
+import { t } from './i18n.js';
+
 export function setupNavigation() {
   const header = document.querySelector('.site-header');
   const toggle = header?.querySelector('.menu-toggle');
@@ -16,7 +18,7 @@ export function setupNavigation() {
     header.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', t(open ? 'Close menu' : 'Open menu'));
     toggle.querySelector('use').setAttribute('href', `assets/icons/sprite.svg#${open ? 'x' : 'menu'}`);
   };
 

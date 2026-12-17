@@ -3,6 +3,7 @@
  * reveals, counters and parallax.
  */
 
+import { setupLanguageMenu, formatNumber } from './i18n.js';
 import { setupNavigation } from './navigation.js';
 import { setupSearch } from './search.js';
 import { observeReveals, prefersReducedMotion } from './ui.js';
@@ -85,7 +86,7 @@ function setupCounters() {
     const start = performance.now();
     const tick = (now) => {
       const t = Math.min((now - start) / 1400, 1);
-      el.textContent = (target * (1 - (1 - t) ** 3)).toFixed(digits);
+      el.textContent = formatNumber(target * (1 - (1 - t) ** 3), digits);
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -123,6 +124,7 @@ function setupParallax() {
   }, { passive: true });
 }
 
+setupLanguageMenu();
 setupNavigation();
 setupSearch();
 setupStarfield();

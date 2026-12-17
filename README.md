@@ -62,6 +62,13 @@ js/
 assets/         images, textures, icons and fonts
 ```
 
+## Languages
+
+The site is in English, Uzbek and Russian. It opens in the visitor's browser language if it is one of these, and remembers the choice made in the header menu. Add `?lang=uz`, `?lang=ru` or `?lang=en` to any address to link to one language.
+
+- `js/lang-init.js` picks the language, and `js/i18n.js` applies it.
+- `js/locales/uz.js` and `js/locales/ru.js` hold the translations. The English text is the key, so if you change an English sentence, update its key in both files too.
+- Numbers come from `js/planet-data.js`, but some sentences repeat them, so check the locale files when a figure changes.
 ## Scale of the 3D model
 
 The explorer is **not to scale**. Distances and planet sizes are compressed with a square root, and the Sun is much too small. At true scale the planets would be invisible.

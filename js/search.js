@@ -8,7 +8,8 @@
 
 import { PLANETS, CATEGORIES, categoryLabel, planetUrl, planetImage } from './planet-data.js';
 import { FACTS, FACT_CATEGORIES, factUrl } from './facts-data.js';
-import { icon, escapeHtml, normalise } from './ui.js';
+import { t } from './i18n.js';
+import { icon, escapeHtml, normalise, APOSTROPHES } from './ui.js';
 
 const MAX_RESULTS = 8;
 
@@ -17,7 +18,7 @@ const INDEX = [
   ...PLANETS.map((p) => ({
     kind: 'Planet', title: p.name, text: p.short, url: planetUrl(p.id),
     visual: `<img src="${planetImage(p.id)}" alt="" width="44" height="44">`,
-    haystack: [categoryLabel(p), p.subtitle, p.tagline, ...p.description, ...p.majorMoons.map((m) => m[0])].join(' '),
+    haystack: [p.id, categoryLabel(p), p.subtitle, p.tagline, ...p.description, ...p.majorMoons.map((m) => m[0])].join(' '),
   })),
   ...Object.entries(CATEGORIES).map(([id, c]) => ({
     kind: 'Category', title: c.plural, url: `planets.html?category=${id}`,
@@ -53,7 +54,8 @@ export function search(query) {
 
 /** Wrap the matched words of a title in <mark>. */
 function highlight(text, query) {
-  const words = query.split(/\s+/).filter(Boolean).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const words = query.split(/\s+/).filter(Boolean)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(new RegExp(`[${APOSTROPHES}]`, 'g'), `[${APOSTROPHES}]`));
   if (!words.length) return escapeHtml(text);
   return text
     .split(new RegExp(`(${words.join('|')})`, 'gi'))
@@ -64,19 +66,19 @@ function highlight(text, query) {
 function buildDialog() {
   const dialog = document.createElement('dialog');
   dialog.className = 'search-dialog';
-  dialog.setAttribute('aria-label', 'Search the site');
+  dialog.setAttribute('aria-label', t('Search the site'));
   dialog.innerHTML = `
     <div class="search-bar">
       ${icon('search')}
       <input class="search-input" type="text" role="combobox" aria-expanded="false" aria-controls="search-results"
-        aria-autocomplete="list" aria-label="Search planets and space facts" placeholder="Search planets and space facts"
+        aria-autocomplete="list" aria-label="${t('Search planets and space facts')}" placeholder="${t('Search planets and space facts')}"
         autocomplete="off" spellcheck="false" enterkeyhint="go">
-      <button class="search-clear" type="button" hidden>Clear</button>
-      <button class="icon-btn" type="button" data-close aria-label="Close search">${icon('x')}</button>
+      <button class="search-clear" type="button" hidden>${t('Clear')}</button>
+      <button class="icon-btn" type="button" data-close aria-label="${t('Close search')}">${icon('x')}</button>
     </div>
-    <ul class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="${t('Search results')}" hidden></ul>
     <p class="search-message" role="status"></p>
-    <div class="search-hint" aria-hidden="true"><span>↑ ↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>`;
+    <div class="search-hint" aria-hidden="true"><span>${t('↑ ↓ to move')}</span><span>${t('Enter to open')}</span><span>${t('Esc to close')}</span></div>`;
   document.body.append(dialog);
   return dialog;
 }
@@ -111,12 +113,12 @@ export function setupSearch() {
       <li class="search-option" role="option" id="search-option-${i}" data-index="${i}" aria-selected="false">
         <span class="search-thumb">${r.visual}</span>
         <span><strong>${highlight(r.title, query)}</strong><small>${escapeHtml(r.text)}</small></span>
-        <span class="search-kind">${r.kind}</span>
+        <span class="search-kind">${t(r.kind)}</span>
       </li>`).join('');
     message.classList.toggle('visually-hidden', results.length > 0);
-    if (!query) message.textContent = 'Try a planet, a moon, or a word such as “volcano”, “rings” or “ice”.';
-    else if (!results.length) message.textContent = `Nothing matches “${query}”. Check the spelling, or try a shorter word.`;
-    else message.textContent = `${results.length} result${results.length === 1 ? '' : 's'}`;
+    if (!query) message.textContent = t('Try a planet, a moon, or a word such as “volcano”, “rings” or “ice”.');
+    else if (!results.length) message.textContent = t('Nothing matches “{query}”. Check the spelling, or try a shorter word.', { query });
+    else message.textContent = t(results.length === 1 ? '1 result' : '{n} results', { n: results.length });
     setActive(results.length ? 0 : -1);
   };
 

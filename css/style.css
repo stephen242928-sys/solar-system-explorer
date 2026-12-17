@@ -58,6 +58,23 @@
   animation-duration: 0.28s;
 }
 
+/* Uzbek and Russian words are longer than English ones, so titles start smaller */
+html:is([lang='uz'], [lang='ru']) {
+  --h1: clamp(2rem, 0.9rem + 4.9vw, 5.5rem);
+  --h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.9rem);
+}
+
+/* The bundled fonts have no Cyrillic, so Russian uses the device's own font */
+html[lang='ru'] {
+  --display: system-ui, sans-serif;
+  --body: system-ui, sans-serif;
+}
+
+/* Set by lang-init.js until the translation is in place */
+.is-translating body {
+  visibility: hidden;
+}
+
 /* Base -------------------------------------------------------------------- */
 
 *,
@@ -535,6 +552,44 @@ button {
 
 .menu-toggle {
   display: none;
+}
+
+/* A short code is shown; the real <select> lies invisibly on top of it */
+.language {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding-inline: 0.6rem;
+  border-radius: 999px;
+  font: 500 0.875rem/1 var(--display);
+  transition: background-color 0.2s;
+}
+
+.language:hover {
+  background: rgb(138 148 168 / 0.18);
+}
+
+.language:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.language option {
+  background: var(--bg-2);
+  color: var(--text);
 }
 
 /* Footer ------------------------------------------------------------------ */

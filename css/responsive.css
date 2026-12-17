@@ -7,6 +7,27 @@
   }
 }
 
+/* Longer titles in Uzbek and Russian */
+html[lang='uz'] .hero h1 {
+  max-width: 9.5ch;
+}
+
+html[lang='ru'] .hero h1 {
+  max-width: min-content;
+  font-size: clamp(2.25rem, 0.6rem + 5.6vw, 6.2rem);
+}
+
+html:is([lang='uz'], [lang='ru']) .planet-hero h1 {
+  font-size: clamp(3.25rem, 1.8rem + 5.6vw, 7rem);
+}
+/* Uzbek and Russian menus are wider, so give them the room of the site name */
+@media (min-width: 1000px) and (max-width: 1280px) {
+  html:not([lang='en']) .site-header .brand {
+    gap: 0;
+    font-size: 0;
+  }
+}
+
 /* Tablets, and the point where the navigation collapses */
 @media (max-width: 999px) {
   .menu-toggle {
@@ -176,6 +197,17 @@
 
   .brand {
     font-size: 1rem;
+  }
+
+  .site-header .brand {
+    gap: 0.55rem;
+    max-width: 9.5rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .language .icon {
+    display: none;
   }
 
   .intro-copy,
@@ -418,8 +450,12 @@
 
   .chart {
     --name: 4.6rem;
-    --value: 4.6rem;
+    --value: 5.4rem;
     padding-inline: 1rem;
+  }
+
+  html:not([lang='en']) .chart {
+    --name: 5rem;
   }
 
   .axis-track span:nth-child(even) {

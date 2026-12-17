@@ -4,6 +4,7 @@
 
 import { FACT_CATEGORIES } from './facts-data.js';
 import { planetImage } from './planet-data.js';
+import { t } from './i18n.js';
 
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const prefersReducedMotion = () => motionQuery.matches;
@@ -15,8 +16,12 @@ export const icon = (name, className = '') =>
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
-/** Lower-case and strip accents so searches are forgiving. */
-export const normalise = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Every kind of apostrophe, including the Uzbek ʻ and ʼ, which people type in many ways. */
+export const APOSTROPHES = "'`‘’ʻʼ";
+
+/** Lower-case and strip accents and apostrophes so searches are forgiving. */
+export const normalise = (text) =>
+  text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(new RegExp(`[${APOSTROPHES}]`, 'g'), '');
 
 /** One fact card, used on the home, planet and facts pages. */
 export function factCard(fact, { heading = 'h3' } = {}) {
@@ -28,7 +33,7 @@ export function factCard(fact, { heading = 'h3' } = {}) {
       <div class="fact-top"><span>${FACT_CATEGORIES[fact.category]}</span>${visual}</div>
       <${heading}>${fact.title}</${heading}>
       <p>${fact.text}</p>
-      <a class="fact-source" href="${fact.source.url}" target="_blank" rel="noopener">Source: ${fact.source.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a class="fact-source" href="${fact.source.url}" target="_blank" rel="noopener">${t('Source: {source}', { source: fact.source.label })}<span class="visually-hidden"> ${t('(opens in a new tab)')}</span></a>
     </article>`;
 }
 

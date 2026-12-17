@@ -5,6 +5,7 @@
 
 import { FACTS, FACT_CATEGORIES, getFact } from './facts-data.js';
 import { planetImage, planetUrl, getPlanet } from './planet-data.js';
+import { t } from './i18n.js';
 import { factCard, icon, normalise, setupChips } from './ui.js';
 
 const grid = document.querySelector('#fact-grid');
@@ -14,7 +15,7 @@ const count = document.querySelector('#fact-count');
 const empty = document.querySelector('#fact-empty');
 const spotlight = document.querySelector('#spotlight');
 
-filter.innerHTML = [['all', 'All topics'], ...Object.entries(FACT_CATEGORIES)]
+filter.innerHTML = [['all', t('All topics')], ...Object.entries(FACT_CATEGORIES)]
   .map(([id, label]) => `<button class="chip" type="button" data-filter="${id}" aria-pressed="${id === 'all'}">${label}</button>`)
   .join('');
 grid.innerHTML = FACTS.map((f) => factCard(f, { heading: 'h2' })).join('');
@@ -35,7 +36,7 @@ function applyFilters() {
     card.element.hidden = !match;
     if (match) shown += 1;
   }
-  count.textContent = `Showing ${shown} of ${FACTS.length} facts`;
+  count.textContent = t('Showing {n} of {total} facts', { n: shown, total: FACTS.length });
   empty.hidden = shown > 0;
 }
 
@@ -64,8 +65,8 @@ function showFact(fact) {
       <h2>${fact.title}</h2>
       <p class="lede">${fact.text}</p>
       <p class="spotlight-links">
-        <a href="${fact.source.url}" target="_blank" rel="noopener">Source: ${fact.source.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
-        ${planet ? `<a href="${planetUrl(planet.id)}">More about ${planet.name}</a>` : ''}
+        <a href="${fact.source.url}" target="_blank" rel="noopener">${t('Source: {source}', { source: fact.source.label })}<span class="visually-hidden"> ${t('(opens in a new tab)')}</span></a>
+        ${planet ? `<a href="${planetUrl(planet.id)}">${t('More about {name}', { name: planet.name })}</a>` : ''}
       </p>
     </div>`;
   spotlight.hidden = false;

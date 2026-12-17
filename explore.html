@@ -25,6 +25,7 @@
       }
     }
   </script>
+  <script src="js/lang-init.js"></script>
   <script src="js/file-notice.js"></script>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/solar-system.js"></script>
@@ -47,6 +48,15 @@
         </ul>
       </nav>
       <button class="icon-btn" type="button" data-open-search aria-label="Search" aria-haspopup="dialog" title="Search (press /)"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg></button>
+      <div class="language">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#globe"></use></svg>
+        <span id="language-code" aria-hidden="true">EN</span>
+        <select id="language" aria-label="Choose language" autocomplete="off">
+          <option value="en" lang="en">English</option>
+          <option value="uz" lang="uz">Oʻzbekcha</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </div>
       <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg></button>
     </div>
   </header>
@@ -140,8 +150,8 @@
           <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
           <p>An educational tour of the Sun’s eight planets, in 3D and in numbers.</p>
         </div>
-        <nav aria-label="Explore">
-          <h2>Explore</h2>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore" data-i18n="Explore (footer)">Explore</h2>
           <ul class="footer-links">
             <li><a href="explore.html">3D Solar System</a></li>
             <li><a href="planets.html">Planet directory</a></li>
