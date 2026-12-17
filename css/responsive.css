@@ -1,0 +1,451 @@
+/* responsive.css: tablet and phone layouts for every page. Loaded last. */
+
+@media (max-width: 1280px) {
+  /* Not enough room for the scale note beside the explorer's controls */
+  .scale-note {
+    bottom: 5.5rem;
+  }
+}
+
+/* Tablets, and the point where the navigation collapses */
+@media (max-width: 999px) {
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .site-header .wrap {
+    gap: 0.25rem;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: var(--header) 0 auto;
+    visibility: hidden;
+    max-height: calc(100dvh - var(--header));
+    overflow-y: auto;
+    padding: 1rem var(--gutter) 2rem;
+    border-bottom: 1px solid var(--line);
+    background: #080c1a;
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+
+  .is-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-list a {
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.125rem;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-list a::after {
+    inset: auto auto -1px 0;
+    width: 3rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid > div {
+    grid-column: 1 / -1;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2.5rem;
+  }
+
+  .stats > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .planet-hero {
+    min-height: 0;
+  }
+
+  .planet-hero .wrap {
+    grid-template-columns: 1fr;
+    padding-top: var(--header);
+  }
+
+  .planet-visual,
+  .planet-saturn .planet-visual,
+  .planet-uranus .planet-visual {
+    order: -1;
+    width: min(88vw, 32rem);
+  }
+
+  .planet-intro {
+    margin-top: 1rem;
+  }
+
+  .key-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split,
+  .orbit-grid,
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .about-nav ul {
+    position: static;
+    columns: 2;
+  }
+
+  /* Explorer: the planet list becomes a strip along the top, the panel a bottom sheet */
+  .picker {
+    inset: calc(var(--header) + 0.5rem) 0.75rem auto;
+    flex-direction: row;
+    overflow-x: auto;
+    transform: none;
+    scrollbar-width: none;
+  }
+
+  .picker button {
+    flex: none;
+    min-height: 2.75rem;
+  }
+
+  .stage:fullscreen .picker {
+    top: 0.5rem;
+  }
+
+  .controls {
+    inset: auto 0.75rem 0.75rem;
+    justify-content: space-between;
+    transform: none;
+  }
+
+  .view-controls {
+    right: 0.75rem;
+    bottom: 5.25rem;
+    flex-direction: column;
+    border-radius: 1.75rem;
+  }
+
+  .scale-note {
+    bottom: 5.25rem;
+    left: 0.9rem;
+  }
+
+  .panel,
+  .stage:fullscreen .panel {
+    inset: auto 0.75rem 5.25rem;
+    width: auto;
+    max-height: 46%;
+    animation-name: sheet-in;
+  }
+
+  .has-panel .view-controls,
+  .has-panel .scale-note {
+    display: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .brand {
+    font-size: 1rem;
+  }
+
+  .intro-copy,
+  .featured,
+  .spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-planets {
+    object-position: 74% 0;
+    height: 72% !important;
+  }
+
+  .hero-art::after {
+    background: linear-gradient(to top, var(--bg) 34%, transparent 68%);
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .featured {
+    grid-template-rows: none;
+    grid-auto-rows: minmax(16rem, auto);
+  }
+
+  .feature-saturn {
+    grid-row: auto;
+    min-height: 24rem;
+  }
+
+  .stats > div,
+  .stats > div + div {
+    padding-inline: 0 1rem;
+    border-left: 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    max-width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex: none;
+  }
+
+  .chips.choose {
+    flex-wrap: wrap;
+  }
+
+  .field {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .spotlight-visual {
+    justify-content: start;
+  }
+
+  .spotlight-visual img {
+    width: 9rem;
+  }
+
+  .spotlight-visual .icon {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .key-stats > div {
+    padding: 1.1rem;
+  }
+
+  .key-stats dd {
+    font-size: 1.15rem;
+  }
+
+  .about-nav ul {
+    columns: 1;
+  }
+
+  .search-hint {
+    display: none;
+  }
+
+  /* Explorer */
+  .stage {
+    height: 92svh; /* leaves the next section peeking, so the page is clearly scrollable */
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    padding-right: 0.75rem;
+  }
+
+  .speed {
+    flex: 1;
+    gap: 0.6rem;
+  }
+
+  .speed label {
+    display: none;
+  }
+
+  .speed input {
+    flex: 1;
+    width: 0;
+    min-width: 5rem;
+  }
+
+  .speed output {
+    min-width: 8.6rem;
+    font-size: 0.8125rem;
+    text-align: right;
+  }
+
+  .sim-time {
+    flex-basis: 100%;
+    justify-content: space-between;
+    padding: 0.35rem 0 0 0.5rem;
+    border: 0;
+  }
+
+  #today {
+    min-height: 2.75rem;
+  }
+
+  .view-controls {
+    bottom: 8rem;
+  }
+
+  .scale-note {
+    bottom: 8rem;
+    max-width: 12.5rem;
+  }
+
+  .panel,
+  .stage:fullscreen .panel {
+    bottom: 8rem;
+    max-height: 46%;
+    padding: 1rem 1.25rem;
+  }
+
+  .panel h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Simplified panel: the full description is one tap away */
+  .panel-text {
+    display: none;
+  }
+
+  .panel-type {
+    margin-bottom: 0.6rem;
+  }
+
+  .panel dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+
+  .panel dl div {
+    display: block;
+    padding-block: 0.4rem;
+  }
+
+  .panel dt {
+    font-size: 0.8125rem;
+  }
+
+  .panel dd {
+    text-align: left;
+  }
+
+  .panel .btn {
+    margin-top: 0.6rem;
+  }
+
+  /* Comparison: drop each difference onto its own line */
+  .versus {
+    display: none;
+  }
+
+  .select {
+    flex: 1 1 8rem;
+  }
+
+  #clear-comparison {
+    width: 100%;
+  }
+
+  .compare-table,
+  .compare-table thead,
+  .compare-table tbody,
+  .compare-table tr {
+    display: block;
+  }
+
+  .compare-table thead tr,
+  .compare-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare-table thead th:first-child,
+  .compare-table thead th:last-child {
+    display: none;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    width: auto;
+    padding: 0.15rem 0;
+    border: 0;
+  }
+
+  .compare-table tbody th,
+  .compare-table .difference {
+    grid-column: 1 / -1;
+  }
+
+  .compare-table tbody th {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  .chart {
+    --name: 4.6rem;
+    --value: 4.6rem;
+    padding-inline: 1rem;
+  }
+
+  .axis-track span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Short, wide screens such as a phone held sideways */
+@media (max-height: 560px) and (max-width: 999px) {
+  .stage {
+    height: 100svh;
+    min-height: 20rem;
+  }
+
+  .panel,
+  .stage:fullscreen .panel {
+    inset: calc(var(--header) + 4.25rem) 0.75rem 4.75rem auto;
+    width: 20rem;
+    max-height: none;
+  }
+
+  .scale-note {
+    display: none;
+  }
+
+  .view-controls {
+    flex-direction: row;
+  }
+}

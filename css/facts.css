@@ -1,0 +1,63 @@
+/* facts.css: space facts */
+
+.facts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.spotlight {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  overflow: hidden;
+  margin-bottom: 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: linear-gradient(115deg, #1a2444, #0c1224 75%);
+}
+
+.spotlight-visual {
+  display: grid;
+  place-items: center;
+}
+
+.spotlight-visual .icon {
+  width: 7rem;
+  height: 7rem;
+  color: var(--gold);
+  stroke-width: 1;
+}
+
+.spotlight h2 {
+  margin: 0.4rem 0 0.9rem;
+}
+
+.spotlight .lede {
+  color: #bcc5d8;
+}
+
+.spotlight-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+#fact-grid {
+  padding-bottom: var(--section);
+}
+
+#fact-grid h2 {
+  font-size: var(--h3);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.empty {
+  margin-bottom: var(--section);
+}

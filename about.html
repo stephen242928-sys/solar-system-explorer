@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About the project | Solar System Explorer</title>
+  <meta name="description" content="How Solar System Explorer was made: data sources, the scale of the 3D model, image credits and technology.">
+  <meta name="theme-color" content="#050711">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Solar System Explorer">
+  <meta property="og:title" content="About the project | Solar System Explorer">
+  <meta property="og:description" content="How Solar System Explorer was made: data sources, the scale of the 3D model, image credits and technology.">
+  <meta property="og:image" content="https://stephen242928-sys.github.io/solar-system-explorer/assets/images/backgrounds/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/file-notice.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sky" aria-hidden="true"><canvas></canvas></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="facts.html">Space facts</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-open-search aria-label="Search" aria-haspopup="dialog" title="Search (press /)"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <h1>About the project</h1>
+        <p class="lede">Solar System Explorer is a free educational site for anyone curious about the planets. It aims to make the Solar System feel like a place you can visit, without bending the science to do it.</p>
+      </header>
+      <div class="about">
+        <nav class="about-nav" aria-label="On this page">
+          <ul class="footer-links">
+            <li><a href="#data">Where the data comes from</a></li>
+            <li><a href="#reading">Reading the numbers</a></li>
+            <li><a href="#scale">Scale in the 3D model</a></li>
+            <li><a href="#credits">Image credits</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <div class="prose">
+          <section id="data">
+            <h2>Where the data comes from</h2>
+            <ul>
+              <li><strong>Sizes, masses, gravity, orbits and temperatures</strong> come from the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA NSSDC Planetary Fact Sheet</a>, updated 13 November 2026.</li>
+              <li><strong>Moon counts</strong> come from <a href="https://ssd.jpl.nasa.gov/sats/discovery.html">JPL’s list of recognised planetary satellites</a>, checked on 17 December 2026. New moons are found often, so these numbers change. NASA’s fact sheet still shows some older, lower counts.</li>
+              <li><strong>Planet positions</strong> are calculated from <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL’s approximate orbital elements</a>, which are valid from 1800 to 2050.</li>
+              <li><strong>Space facts</strong> each link to their own source, mostly NASA’s science pages.</li>
+            </ul>
+          </section>
+          <section id="reading">
+            <h2>Reading the numbers</h2>
+            <p>Jupiter, Saturn, Uranus and Neptune have no solid surface. Their gravity and average temperature are given at the level in the atmosphere where the pressure is 1 bar, similar to sea level on Earth. Temperatures for the rocky planets are for the surface.</p>
+            <p>Rotation period means one spin measured against the stars. It differs from the length of a day, measured from one noon to the next, most of all on Mercury and Venus. Retrograde means the planet spins backwards compared with its path around the Sun.</p>
+            <p>Minimum and maximum temperatures are approximate surface extremes and are only shown where they are well established.</p>
+          </section>
+          <section id="scale">
+            <h2>Scale in the 3D model</h2>
+            <p>The 3D explorer is not to scale. Distances and planet sizes are compressed, and the Sun is far smaller than it should be, because at true scale the planets would be invisible. Directions, orbit shapes and relative orbital speeds are real. The <a href="explore.html#about-model">explorer page lists every adjustment</a>.</p>
+            <p>The size views on the <a href="index.html">home</a> and <a href="compare.html">comparison</a> pages do show true relative diameters.</p>
+          </section>
+          <section id="credits">
+            <h2>Image credits</h2>
+            <p>Planet, Sun and Milky Way textures are by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, based on NASA elevation and imagery data, and used under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> licence. They were downloaded from Wikimedia Commons, then resized and converted to WebP for this site.</p>
+            <p>The still images of planets were rendered from those textures with this site’s own 3D code. They are illustrations, not photographs. Colours are approximate: Neptune, for example, is really much paler than it is usually shown.</p>
+          </section>
+          <section id="technology">
+            <h2>Technology</h2>
+            <p>The site is plain HTML, CSS and JavaScript, with no framework and no build step. 3D graphics use <a href="https://threejs.org/">Three.js</a> and WebGL. Icons are from <a href="https://lucide.dev/">Lucide</a>. The typefaces are Space Grotesk and Inter, from Google Fonts. Everything is served locally, so the site makes no requests to other servers.</p>
+          </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <p>Every feature works with a keyboard, including the 3D view. If your device is set to reduce motion, the animations are turned off and the 3D model starts paused. If WebGL isn’t available, the explorer falls back to a still image, and all planet information remains.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
+          <p>An educational tour of the Sun’s eight planets, in 3D and in numbers.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h2>Explore</h2>
+          <ul class="footer-links">
+            <li><a href="explore.html">3D Solar System</a></li>
+            <li><a href="planets.html">Planet directory</a></li>
+            <li><a href="compare.html">Compare planets</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Learn">
+          <h2>Learn</h2>
+          <ul class="footer-links">
+            <li><a href="facts.html">Space facts</a></li>
+            <li><a href="compare.html#statistics">Planet statistics</a></li>
+            <li><a href="about.html">About the project</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Sources">
+          <h2>Sources</h2>
+          <ul class="footer-links">
+            <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA Planetary Fact Sheet</a></li>
+            <li><a href="https://ssd.jpl.nasa.gov/">JPL Solar System Dynamics</a></li>
+            <li><a href="https://www.solarsystemscope.com/textures/">Solar System Scope textures</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <p>An independent project, not affiliated with or endorsed by NASA. Planet textures by Solar System Scope, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="setup-notice">This site needs JavaScript to show planet data, search and the 3D view.</p></noscript>
+</body>
+</html>

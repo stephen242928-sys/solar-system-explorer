@@ -1,0 +1,356 @@
+/* home.css: homepage */
+
+/* Hero -------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(100svh, 38rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-sky {
+  opacity: 0.55;
+}
+
+.hero-planets {
+  object-position: 70% 20%;
+  animation: drift-in 1.6s var(--ease) both;
+}
+
+/* Keep the text readable, and blend the hero into the page */
+.hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg) 2%, transparent 34%),
+    linear-gradient(62deg, rgb(5 7 17 / 0.82) 12%, transparent 48%);
+}
+
+@keyframes drift-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+.hero-copy {
+  padding-block: calc(var(--header) + 2rem) clamp(3rem, 8vh, 6rem);
+}
+
+.hero h1 {
+  max-width: 9ch;
+  font-size: clamp(3.1rem, 1rem + 8.4vw, 8rem);
+  font-weight: 600;
+  line-height: 0.92;
+}
+
+.hero .lede {
+  max-width: 46ch;
+  margin-top: 1.6rem;
+  color: var(--text);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Introduction and true-scale line-up --------------------------------------- */
+
+.intro {
+  padding-bottom: 0;
+}
+
+.intro-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.intro-copy p {
+  color: var(--text-2);
+}
+
+.intro-copy p + p {
+  margin-top: 1rem;
+}
+
+.lineup {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.lineup-scroll {
+  overflow-x: auto;
+  container-type: inline-size;
+}
+
+.lineup-track {
+  --u: calc((100cqw - 19rem) / 690); /* 1,000 km */
+  position: relative;
+  min-width: 60rem;
+  overflow: hidden;
+  padding: 1rem 0;
+}
+
+/* The Sun at the same scale: 1,392,000 km wide, so only its edge fits */
+.lineup-sun {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(1392 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffe9bf 94%, var(--gold) 98.5%, #e58a35);
+  box-shadow: 0 0 5rem rgb(246 184 91 / 0.45);
+  transform: translate(calc(-100% + 46 * var(--u)), -50%);
+}
+
+.lineup-planets {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 1.5rem 0 calc(58 * var(--u));
+  list-style: none;
+}
+
+.lineup-planets a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.9rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.lineup-name {
+  position: relative;
+}
+
+.lineup-planets a:hover,
+.lineup-planets a:focus-visible {
+  color: var(--text);
+}
+
+/* Images include transparent space around the planet, so let them overflow */
+.lineup-image {
+  position: relative;
+  width: calc(var(--extent) * 0.9 * var(--u));
+  height: calc(190 * var(--u));
+}
+
+.lineup-uranus .lineup-image {
+  width: calc(var(--extent) * 0.62 * var(--u));
+}
+
+.lineup-image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: calc(var(--extent) * var(--u));
+  max-width: none;
+  transition: filter 0.3s;
+}
+
+.lineup-planets a:hover img {
+  filter: brightness(1.18);
+}
+
+.lineup figcaption {
+  margin-top: 0.5rem;
+}
+
+/* Numbers ------------------------------------------------------------------ */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.stats > div {
+  padding: 1.75rem 1.5rem 0 0;
+}
+
+.stats > div + div {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line);
+}
+
+.stats dt {
+  color: var(--text-2);
+}
+
+.stats dd {
+  font: 500 clamp(2.75rem, 1.5rem + 3.4vw, 4.75rem) / 1 var(--display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats dt + dd {
+  margin: 1rem 0 1.1rem;
+}
+
+.stats dd small {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.stats dd.stat-note {
+  color: var(--text-2);
+  font: 400 0.9375rem/1.5 var(--body);
+  letter-spacing: 0;
+}
+
+/* Featured planets ----------------------------------------------------------- */
+
+.featured {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: repeat(2, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-radius: var(--radius);
+  background: linear-gradient(200deg, #16213b, #0a1020 70%);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.feature-saturn {
+  grid-row: span 2;
+}
+
+.feature img {
+  position: absolute;
+  top: 50%;
+  right: -22%;
+  width: 78%;
+  max-width: none;
+  translate: 0 -54%;
+  transition: transform 0.9s var(--ease);
+}
+
+.feature-saturn img {
+  top: 42%;
+  right: -18%;
+  width: 128%;
+}
+
+.feature:hover img {
+  transform: scale(1.04) rotate(-1.5deg);
+}
+
+.feature::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(5 7 17 / 0.85), transparent 62%);
+}
+
+.feature-text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 30ch;
+}
+
+.feature:not(.feature-saturn) .feature-text {
+  max-width: 24ch;
+}
+
+.feature-name {
+  font: 500 2rem/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.feature-saturn .feature:not(.feature-saturn) .feature-text {
+  max-width: 24ch;
+}
+
+.feature-name {
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+}
+
+.feature-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.feature-meta .icon {
+  color: var(--cyan);
+}
+
+/* 3D explorer preview ---------------------------------------------------------- */
+
+.preview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(52rem, 92svh);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.preview > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--bg), transparent 22%),
+    linear-gradient(to top, var(--bg) 4%, rgb(5 7 17 / 0.6) 38%, transparent 70%);
+}
+
+.preview .wrap {
+  padding-block: 4rem;
+}
+
+.preview .lede {
+  max-width: 52ch;
+  margin-block: 1rem 1.75rem;
+  color: var(--text);
+}

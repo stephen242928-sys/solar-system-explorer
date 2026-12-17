@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compare planets | Solar System Explorer</title>
+  <meta name="description" content="Compare any two planets side by side: size, mass, gravity, orbit, rotation, temperature and moons, plus charts of all eight.">
+  <meta name="theme-color" content="#050711">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Solar System Explorer">
+  <meta property="og:title" content="Compare planets | Solar System Explorer">
+  <meta property="og:description" content="Compare any two planets side by side: size, mass, gravity, orbit, rotation, temperature and moons, plus charts of all eight.">
+  <meta property="og:image" content="https://stephen242928-sys.github.io/solar-system-explorer/assets/images/backgrounds/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/compare.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/file-notice.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/comparison.js"></script>
+  <script type="module" src="js/charts.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sky" aria-hidden="true"><canvas></canvas></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="facts.html">Space facts</a></li>
+          <li><a href="compare.html" aria-current="page">Compare</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-open-search aria-label="Search" aria-haspopup="dialog" title="Search (press /)"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Compare planets</h1>
+        <p class="lede">Pick two planets to see them at the same scale and measure one against the other.</p>
+      </header>
+
+      <section aria-label="Planet comparison">
+        <div class="selectors">
+          <div class="select"><label for="planet-a">First planet</label><select id="planet-a"></select></div>
+          <span class="versus" aria-hidden="true">and</span>
+          <div class="select"><label for="planet-b">Second planet</label><select id="planet-b"></select></div>
+          <button class="btn btn-ghost" id="clear-comparison" type="button">Clear selection</button>
+        </div>
+        <div id="comparison" aria-live="polite"></div>
+      </section>
+
+      <section class="section statistics" id="statistics" aria-labelledby="statistics-title">
+        <div class="section-head">
+          <div>
+            <h2 id="statistics-title">All eight, measured</h2>
+            <p class="lede">Choose a measurement to see how the whole family compares.</p>
+          </div>
+          <button class="btn btn-ghost" id="toggle-table" type="button" aria-pressed="false">Show as table</button>
+        </div>
+        <div class="chips" id="metric-filter" role="group" aria-label="Choose a measurement"></div>
+        <div id="chart"></div>
+        <div id="chart-table" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
+          <p>An educational tour of the Sun’s eight planets, in 3D and in numbers.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h2>Explore</h2>
+          <ul class="footer-links">
+            <li><a href="explore.html">3D Solar System</a></li>
+            <li><a href="planets.html">Planet directory</a></li>
+            <li><a href="compare.html">Compare planets</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Learn">
+          <h2>Learn</h2>
+          <ul class="footer-links">
+            <li><a href="facts.html">Space facts</a></li>
+            <li><a href="compare.html#statistics">Planet statistics</a></li>
+            <li><a href="about.html">About the project</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Sources">
+          <h2>Sources</h2>
+          <ul class="footer-links">
+            <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA Planetary Fact Sheet</a></li>
+            <li><a href="https://ssd.jpl.nasa.gov/">JPL Solar System Dynamics</a></li>
+            <li><a href="https://www.solarsystemscope.com/textures/">Solar System Scope textures</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <p>An independent project, not affiliated with or endorsed by NASA. Planet textures by Solar System Scope, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="setup-notice">This site needs JavaScript to show planet data, search and the 3D view.</p></noscript>
+</body>
+</html>

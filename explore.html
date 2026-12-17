@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interactive 3D Solar System | Solar System Explorer</title>
+  <meta name="description" content="Fly around an interactive 3D model of the Sun and all eight planets. Control time, zoom in and follow any planet along its orbit.">
+  <meta name="theme-color" content="#050711">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Solar System Explorer">
+  <meta property="og:title" content="Interactive 3D Solar System | Solar System Explorer">
+  <meta property="og:description" content="Fly around an interactive 3D model of the Sun and all eight planets. Control time, zoom in and follow any planet along its orbit.">
+  <meta property="og:image" content="https://stephen242928-sys.github.io/solar-system-explorer/assets/images/backgrounds/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./js/vendor/three/OrbitControls.js"
+      }
+    }
+  </script>
+  <script src="js/file-notice.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/solar-system.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sky" aria-hidden="true"><canvas></canvas></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html" aria-current="page">Explore</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="facts.html">Space facts</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-open-search aria-label="Search" aria-haspopup="dialog" title="Search (press /)"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="visually-hidden">Interactive 3D Solar System</h1>
+
+    <section class="stage" id="stage" aria-label="3D Solar System">
+      <canvas id="scene" tabindex="0" role="img" aria-label="3D model of the Solar System. Use the arrow keys to rotate, plus and minus to zoom, 1 to 8 to visit a planet, 0 for the overview and Space to pause." aria-describedby="model-note" data-needs-3d></canvas>
+      <div class="labels" id="labels" aria-hidden="true" data-needs-3d></div>
+
+      <div class="fallback" id="fallback" hidden>
+        <img src="assets/images/backgrounds/explorer-preview.webp" alt="The Sun and planets on their orbits">
+        <p class="notice"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"></use></svg><span>The 3D view isn’t available in this browser, which may have WebGL turned off. You can still choose a planet to read about it.</span></p>
+      </div>
+
+      <div class="loader" id="loader" role="status">
+        <div class="loader-orbit" aria-hidden="true"><span></span></div>
+        <p>Loading the Solar System <span id="loader-percent">0%</span></p>
+        <div class="loader-track" aria-hidden="true"><div id="loader-bar"></div></div>
+      </div>
+
+      <div class="picker" id="planet-picker" role="group" aria-label="Choose a planet"></div>
+
+      <aside class="panel" id="planet-panel" aria-label="Planet information" aria-live="polite" hidden></aside>
+
+      <div class="controls" role="group" aria-label="Animation controls" data-needs-3d>
+        <button class="icon-btn play" id="play" type="button" aria-label="Pause the animation"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pause"></use></svg></button>
+        <div class="speed">
+          <label for="speed">Speed</label>
+          <input id="speed" type="range" min="0" max="100" step="1" value="50">
+          <output id="speed-value" for="speed">10 days per second</output>
+        </div>
+        <div class="sim-time">
+          <span class="visually-hidden">Date shown:</span> <span id="sim-date"></span>
+          <button id="today" type="button">Today</button>
+        </div>
+      </div>
+
+      <div class="view-controls" role="group" aria-label="View controls" data-needs-3d>
+        <button class="icon-btn" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#zoom-in"></use></svg></button>
+        <button class="icon-btn" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#zoom-out"></use></svg></button>
+        <button class="icon-btn" id="reset" type="button" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#rotate-ccw"></use></svg></button>
+        <button class="icon-btn" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#maximize"></use></svg></button>
+      </div>
+
+      <p class="scale-note" id="model-note"><strong>Not to scale.</strong> Sizes and distances are compressed. <a href="#about-model">How this model works</a></p>
+      <p class="notice texture-warning" id="texture-warning" role="status" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"></use></svg><span>Some planet images didn’t load, so those planets are shown in a plain colour.</span></p>
+    </section>
+
+    <section class="section" id="about-model" aria-labelledby="model-title">
+      <div class="wrap model-grid">
+        <div>
+          <h2 id="model-title">What is real here, and what isn’t</h2>
+          <p class="lede">At true scale, with Neptune’s orbit filling your screen, every planet would be far smaller than a pixel. So some things are adjusted.</p>
+          <h3>Controls</h3>
+          <dl class="keys">
+            <div><dt>Rotate</dt><dd>Drag, or use the arrow keys</dd></div>
+            <div><dt>Zoom</dt><dd>Scroll, pinch, or press + and −</dd></div>
+            <div><dt>Visit a planet</dt><dd>Click it, or press 1 to 8</dd></div>
+            <div><dt>Back to overview</dt><dd>Press 0 or Escape</dd></div>
+            <div><dt>Play or pause</dt><dd>Press Space</dd></div>
+          </dl>
+          <p class="small muted">Click the 3D view first to use the keyboard controls.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="How the model is scaled">
+          <table>
+            <thead><tr><th scope="col">Feature</th><th scope="col">In this model</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Planet positions</th><td>Real direction from the Sun for the date shown, from JPL orbital elements. Most accurate between 1800 and 2050.</td></tr>
+              <tr><th scope="row">Orbit shapes</th><td>Real eccentricity and tilt, drawn with compressed distances.</td></tr>
+              <tr><th scope="row">Distances</th><td>Compressed using a square root. Neptune is really 30 times farther out than Earth; here it is about 4 times.</td></tr>
+              <tr><th scope="row">Planet sizes</th><td>Compressed using a square root, and hugely enlarged compared with the distances. Jupiter is really 11 times wider than Earth; here it is about 3.3 times.</td></tr>
+              <tr><th scope="row">The Sun</th><td>Much too small. It is really 109 times wider than Earth; here it is 5.5 times.</td></tr>
+              <tr><th scope="row">Orbital speeds</th><td>Real speeds relative to one another.</td></tr>
+              <tr><th scope="row">Planet spin</th><td>Slowed and evened out, but in the right direction and order. Axial tilts are real; the compass direction each pole points is not.</td></tr>
+              <tr><th scope="row">Sunlight</th><td>Equally bright everywhere, so the outer planets can be seen.</td></tr>
+              <tr><th scope="row">Uranus’s rings</th><td>Correct positions, made much brighter than in reality.</td></tr>
+              <tr><th scope="row">Asteroid belt</th><td>Decorative. The real belt is almost entirely empty space. Moons are not shown.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="32" height="32">Solar System Explorer</a>
+          <p>An educational tour of the Sun’s eight planets, in 3D and in numbers.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h2>Explore</h2>
+          <ul class="footer-links">
+            <li><a href="explore.html">3D Solar System</a></li>
+            <li><a href="planets.html">Planet directory</a></li>
+            <li><a href="compare.html">Compare planets</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Learn">
+          <h2>Learn</h2>
+          <ul class="footer-links">
+            <li><a href="facts.html">Space facts</a></li>
+            <li><a href="compare.html#statistics">Planet statistics</a></li>
+            <li><a href="about.html">About the project</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Sources">
+          <h2>Sources</h2>
+          <ul class="footer-links">
+            <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA Planetary Fact Sheet</a></li>
+            <li><a href="https://ssd.jpl.nasa.gov/">JPL Solar System Dynamics</a></li>
+            <li><a href="https://www.solarsystemscope.com/textures/">Solar System Scope textures</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <p>An independent project, not affiliated with or endorsed by NASA. Planet textures by Solar System Scope, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="setup-notice">This site needs JavaScript to show planet data, search and the 3D view.</p></noscript>
+</body>
+</html>

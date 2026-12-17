@@ -1,0 +1,91 @@
+/* planets.css: planet directory */
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1rem;
+  padding-bottom: var(--section);
+}
+
+.empty {
+  margin-bottom: var(--section);
+}
+
+.planet-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(to bottom, #0b1122, var(--bg-2));
+  transition: border-color 0.3s;
+}
+
+.planet-card:hover,
+.planet-card:focus-within {
+  border-color: color-mix(in srgb, var(--tint) 65%, transparent);
+}
+
+.planet-card-image {
+  height: 13.5rem;
+  overflow: hidden;
+}
+
+/* The planet rises from behind the top edge of the card */
+.planet-card-image img {
+  width: 88%;
+  max-width: none;
+  margin: -3.5rem auto 0;
+  transition: transform 0.8s var(--ease);
+}
+
+.card-saturn .planet-card-image img {
+  width: 150%;
+  margin: -6.6rem 0 0 -25%;
+}
+
+.card-uranus .planet-card-image img {
+  width: 135%;
+  margin: -5.2rem 0 0 -17.5%;
+}
+
+.planet-card:hover img {
+  transform: translateY(0.75rem) scale(1.03);
+}
+
+.planet-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.planet-card h2 {
+  font-size: 1.75rem;
+}
+
+.planet-card-type {
+  margin: 0.3rem 0 0.8rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.planet-card-body > p:nth-of-type(2) {
+  line-height: 1.5;
+}
+
+.planet-card-size {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.planet-card-size span {
+  margin-right: 0.35rem;
+  color: var(--text-2);
+}
+
+.planet-card .btn {
+  margin-top: 1.1rem;
+}

@@ -1,0 +1,329 @@
+/* compare.css: comparison tool and statistics charts */
+
+.selectors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.select {
+  flex: 1 1 14rem;
+  max-width: 20rem;
+}
+
+.select label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.select select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 2.75rem 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--text-2) 50%) right 1.35rem center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--text-2) 50%) right 1rem center / 6px 6px no-repeat,
+    var(--bg-2);
+  font-family: var(--display);
+  font-size: 1.125rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--bg-2);
+}
+
+.versus {
+  padding-bottom: 0.7rem;
+  color: var(--text-2);
+}
+
+#comparison > .empty {
+  margin-top: 2rem;
+}
+
+/* Size view ---------------------------------------------------------------- */
+
+.size-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.size-planet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+}
+
+.size-frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 1;
+}
+
+.size-name {
+  margin-top: 0.5rem;
+  font: 500 1.75rem/1.2 var(--display);
+}
+
+.size-planet:hover .size-name {
+  color: var(--cyan);
+}
+
+.size-caption {
+  margin: 1.25rem auto 2.5rem;
+  text-align: center;
+}
+
+/* Tables ---------------------------------------------------------------------- */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.compare-table,
+.data-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-table th,
+.compare-table td,
+.data-table th,
+.data-table td {
+  padding: 0.9rem 1rem 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+tbody th {
+  font-weight: 500;
+}
+
+th small {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.8438rem;
+  font-weight: 400;
+}
+
+.compare-table td {
+  width: 24%;
+  font-size: 1.125rem;
+}
+
+.compare-table td small {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+/* A marker as well as weight, so the higher value isn't shown by colour alone */
+.compare-table .is-higher > span {
+  font-weight: 600;
+}
+
+.compare-table .is-higher > span::before {
+  content: '▲' / 'Higher: ';
+  margin-right: 0.45rem;
+  color: var(--gold);
+  font-size: 0.65em;
+  vertical-align: 0.2em;
+}
+
+.compare-table .difference {
+  color: var(--text-2);
+  font-size: 0.9688rem;
+}
+
+.data-table {
+  min-width: 64rem;
+  font-size: 0.9375rem;
+}
+
+.data-table td,
+.data-table th:not(:first-child) {
+  text-align: right;
+}
+
+/* Charts ------------------------------------------------------------------------- */
+
+.statistics .chips {
+  margin-bottom: 2rem;
+}
+
+.chart {
+  --name: 5.5rem;
+  --value: 6rem;
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0a1020;
+}
+
+.chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.key-range {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(82 123 255 / 0.5);
+}
+
+.rows li,
+.axis {
+  display: grid;
+  grid-template-columns: var(--name) 1fr var(--value);
+  align-items: center;
+}
+
+.rows li {
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.rows li:hover {
+  background: rgb(138 148 168 / 0.08);
+}
+
+.row-value {
+  padding-left: 1rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.track,
+.axis-track {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.gridline {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: rgb(138 148 168 / 0.14);
+}
+
+.gridline.is-zero {
+  background: rgb(138 148 168 / 0.5);
+}
+
+.bar {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: 0;
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  background: var(--blue);
+}
+
+.range {
+  position: absolute;
+  top: calc(50% - 2px);
+  min-width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(82 123 255 / 0.5);
+}
+
+.dot {
+  position: absolute;
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid #0a1020;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.axis {
+  grid-column: 1 / -1;
+  height: 2rem;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis-track {
+  grid-column: 2;
+}
+
+.axis-track span {
+  position: absolute;
+  top: 0.4rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.chart > .small {
+  margin-top: 1rem;
+  max-width: 80ch;
+}
+
+.chart-tip {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: grid;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  pointer-events: none;
+  white-space: nowrap;
+}
